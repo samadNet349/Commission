@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172033">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="کمیسیون املاک">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="محاسبه‌گر کمیسیون املاک: محاسبه، ثبت و چاپ رسید کمیسیون خرید و فروش، رهن و اجاره و تمدید قرارداد">
+<title>محاسبه‌گر کمیسیون املاک | نسخه 1.0.12</title>
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--accent:#176b55;--accent2:#e8f4ef;--blue:#2457a6;--danger:#b42318;--shadow:0 8px 28px rgba(20,35,60,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Vazirmatn",Arial,sans-serif;font-size:14px;line-height:1.8}
+header{background:linear-gradient(135deg,#172033,#263b58);color:white;padding:calc(22px + env(safe-area-inset-top,0px)) 16px 20px}
+.head{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:20px;font-weight:800}.sub{font-size:12px;color:#d2dbe8}.ver{background:#d9f4e7;color:#14533f;border-radius:20px;padding:3px 11px;font-size:12px;font-weight:bold;white-space:nowrap}
+main{max-width:1100px;margin:18px auto;padding:0 14px 40px}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;background:#2b2e33;padding:10px;border-radius:20px;margin-bottom:14px;box-shadow:var(--shadow)}.tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;border:1px solid #474c54;background:#383c42;color:#d9dde2;padding:10px 3px 9px;border-radius:16px;font:inherit;font-size:11px;line-height:1.5;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:transform .08s,background .12s}.tab .ic{width:40px;height:40px;border-radius:50%;background:#24272b;display:grid;place-items:center;flex:none}.tab .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tab:active{transform:scale(.94)}.tab.active{background:var(--accent);color:white;border-color:#2f9a7b}.tab.active .ic{background:rgba(255,255,255,.2)}.tab:focus-visible{outline:2px solid #9bd6c3;outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:#475569;font-weight:700}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 10px;font:inherit;background:white;color:var(--ink);min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #b8d8cc;border-color:var(--accent)}input[readonly]{background:#f8fafc}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btn{border:0;border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer;background:var(--accent);color:white}.btn.secondary{background:#e9eef5;color:#253449}.btn.danger{background:#fff0ef;color:var(--danger)}.btn.small{font-size:12px;padding:6px 10px}.result{background:var(--accent2);border:1px solid #cbe4d8;border-radius:14px;padding:14px;margin-top:15px}.result strong{font-size:21px;color:#14533f;display:block}.result-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #c4d9ce;padding:5px 0}.result-row:last-child{border:0}.notice{padding:10px 12px;border-radius:10px;background:#fff7e6;color:#805400;font-size:12px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:18px}.hidden{display:none!important}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#f8fafc}.tablewrap{overflow:auto}footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 10px}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:auto}.receipt{display:none}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.head{align-items:flex-start}.brand{font-size:17px}.panel{padding:13px}main{margin-top:12px}}
+@page{margin:14mm}
+@media print{.page{display:none!important}body{background:white}.no-print,header,.tabs,footer{display:none!important}main{margin:0;padding:0}.panel{box-shadow:none;border:0}.receipt{display:block}.print-hide{display:none!important}}
+</style>
+</head>
+<body>
+<header class="no-print"><div class="head"><div><div class="brand">محاسبه‌گر کمیسیون املاک</div><div class="sub">محاسبه، ثبت و چاپ رسید کمیسیون</div></div><span class="ver">نسخه 1.0.12</span></div></header>
+<main>
+<div class="tabs no-print" id="tabs">
+<button class="tab active" data-page="sale" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span class="tl">خرید و فروش</span></button>
+<button class="tab" data-page="rent" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span><span class="tl">رهن و اجاره</span></button>
+<button class="tab" data-page="renew" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></span><span class="tl">تمدید قرارداد</span></button>
+<button class="tab" data-page="history" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tl">سوابق</span></button>
+<button class="tab" data-page="settings" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span class="tl">تنظیمات تعرفه</span></button>
+</div>
+
+<section id="page-sale" class="page">
+<div class="panel">
+<h2>محاسبه کمیسیون خرید و فروش</h2>
+<div class="notice">شهر مبنا: تبریز. تعرفه پلکانی خریدوفروش برای هر طرف: ۰٫۵٪ تا سقف ۷۰۰ میلیون تومان و ۰٫۲۵٪ برای مازاد بر ۷۰۰ میلیون؛ سپس مالیات بر ارزش افزوده به کمیسیون اضافه می‌شود.</div>
+<div class="grid">
+<div class="field"><label for="saleType">نوع ملک</label><select id="saleType"><option>آپارتمان</option><option>خانه</option><option>زمین</option><option>مغازه</option><option>واحد تجاری</option><option>سایر</option></select></div>
+<div class="field"><label for="saleAmount">مبلغ معامله (تومان)</label><input id="saleAmount" data-money inputmode="numeric" placeholder="مثلاً ۵٬۰۰۰٬۰۰۰٬۰۰۰"></div>
+<div class="field"><label for="saleRate">نرخ کمیسیون هر طرف</label><input id="saleRate" readonly></div>
+<div class="field"><label for="saleVat">مالیات بر ارزش افزوده (%)</label><input id="saleVat" readonly></div>
+</div>
+<div class="actions"><button class="btn" onclick="calculateSale()">محاسبه کمیسیون</button><button class="btn secondary" onclick="clearCalc('sale')">پاک کردن</button></div>
+<div id="saleResult"></div>
+</div>
+</section>
+
+<section id="page-rent" class="page hidden">
+<div class="panel">
+<h2>محاسبه کمیسیون رهن و اجاره</h2>
+<div class="notice">فرمول محاسبه هر طرف: ۱٪ مبلغ ودیعه + یک‌چهارم اجاره‌بهای ماهانه؛ سپس ۱۰٪ ارزش افزوده به کمیسیون اضافه می‌شود.</div>
+<div class="grid">
+<div class="field"><label for="deposit">مبلغ ودیعه (تومان)</label><input id="deposit" data-money inputmode="numeric" placeholder="مثلاً ۳۰۰٬۰۰۰٬۰۰۰"></div>
+<div class="field"><label for="monthlyRent">اجاره ماهانه (تومان)</label><input id="monthlyRent" data-money inputmode="numeric" placeholder="مثلاً ۱۰٬۰۰۰٬۰۰۰"></div>
+<div class="field"><label>نرخ کمیسیون از ودیعه</label><input value="۱٪" readonly></div>
+<div class="field"><label>نرخ کمیسیون از اجاره ماهانه</label><input value="۲۵٪ (یک‌چهارم)" readonly></div>
+<div class="field"><label>ارزش افزوده</label><input value="۱۰٪" readonly></div>
+</div>
+<div class="actions"><button class="btn" onclick="calculateRent()">محاسبه کمیسیون</button><button class="btn secondary" onclick="clearCalc('rent')">پاک کردن</button></div>
+<div id="rentResult"></div>
+</div>
+</section>
+
+<section id="page-renew" class="page hidden">
+<div class="panel">
+<h2>محاسبه کمیسیون تمدید قرارداد</h2>
+<div class="grid">
+<div class="field"><label for="renewDeposit">ودیعه قرارداد تمدیدی (تومان)</label><input id="renewDeposit" data-money inputmode="numeric"></div>
+<div class="field"><label for="renewRent">اجاره ماهانه قرارداد تمدیدی (تومان)</label><input id="renewRent" data-money inputmode="numeric"></div>
+<div class="field"><label for="renewRate">درصد تعرفه تمدید از کمیسیون اجاره (%)</label><input id="renewRate" inputmode="decimal" value="50" readonly></div>
+</div>
+<div class="notice">نرخ تمدید قرارداد: ۵۰٪ از کمیسیون پایه رهن و اجاره (۱٪ ودیعه + یک‌چهارم اجاره ماهانه)؛ سپس ۱۰٪ ارزش افزوده محاسبه می‌شود.</div>
+<div class="actions"><button class="btn" onclick="calculateRenew()">محاسبه تمدید</button><button class="btn secondary" onclick="clearCalc('renew')">پاک کردن</button></div>
+<div id="renewResult"></div>
+</div>
+</section>
+
+<section id="page-history" class="page hidden">
+<div class="panel"><h2>سوابق محاسبات</h2><div class="cards"><div class="stat"><span class="muted">تعداد محاسبات</span><b id="countStat">۰</b></div><div class="stat"><span class="muted">جمع کمیسیون‌ها</span><b id="sumStat">۰</b></div><div class="stat"><span class="muted">آخرین ثبت</span><b id="lastStat">—</b></div></div><div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>تاریخ</th><th>نوع</th><th>مبنای محاسبه</th><th>جمع نهایی دو طرف</th><th>عملیات</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="actions"><button class="btn secondary" onclick="exportBackup()">دریافت پشتیبان JSON</button><label class="btn secondary" for="backupFile">بازیابی پشتیبان</label><input id="backupFile" type="file" accept=".json,application/json" hidden onchange="importBackup(event)"><button class="btn danger" onclick="clearHistory()">حذف همه سوابق</button></div></div>
+</section>
+
+<section id="page-settings" class="page hidden">
+<div class="panel">
+<h2>تنظیمات تعرفه و مالیات</h2>
+<div class="notice">شهر مبنا: تبریز. تعرفه پلکانی خریدوفروش: نرخ پله اول (تا سقف ۷۰۰ میلیون تومان) و نرخ مازاد را می‌توانید تغییر دهید. ذخیره‌سازی در همین دستگاه انجام می‌شود.</div>
+<h3>خرید و فروش</h3>
+<div class="grid">
+<div class="field"><label for="cfgSaleLow">نرخ تا سقف ۷۰۰ میلیون (%) — تبریز</label><input id="cfgSaleLow" type="text" inputmode="decimal" placeholder="۰٫۵"></div>
+<div class="field"><label for="cfgSale">نرخ مازاد بر ۷۰۰ میلیون (%) — تبریز</label><input id="cfgSale" type="text" inputmode="decimal" placeholder="۰٫۲۵"></div>
+<div class="field"><label for="cfgVat">مالیات بر ارزش افزوده (%)</label><input id="cfgVat" type="text" inputmode="decimal" placeholder="مثلاً ۱۰"></div>
+</div>
+<h3 style="margin-top:18px">رهن و اجاره</h3>
+<div class="notice">نرخ ثابت این بخش: ۱٪ ودیعه + ۲۵٪ اجاره ماهانه، به‌علاوه ۱۰٪ ارزش افزوده. این نرخ‌ها در محاسبه به‌صورت خودکار اعمال می‌شوند.</div>
+<div class="actions"><button class="btn" onclick="saveSettings()">ذخیره تعرفه‌ها</button><button class="btn secondary" onclick="resetSettings()">بازنشانی فیلدها</button></div>
+</div>
+<div class="panel"><h2>مشخصات برنامه</h2><p>نام برنامه: محاسبه‌گر کمیسیون املاک</p><p>شهر مبنا: تبریز</p><p>نسخه: 1.0.12</p><p>طراح و برنامه‌نویس: صمد اکبرپور اسفهلانی</p><p>ایمیل: <a href="mailto:samad349@gmail.com">samad349@gmail.com</a></p><p class="muted">نسخه HTML مستقل؛ برای استفاده آفلاین همین فایل را در حافظه دستگاه نگه دارید. داده‌ها در حافظه مرورگر همان دستگاه ذخیره می‌شوند.</p></div>
+</section>
+
+<div class="panel receipt" id="receipt"></div>
+<footer>محاسبه‌گر کمیسیون املاک · نسخه 1.0.12 · صمد اکبرپور اسفهلانی · samad349@gmail.com</footer>
+</main>
+<script>
+const APP_VERSION='1.0.12';
+const $=id=>document.getElementById(id);
+const KEY='amlak_commission_v100_settings', HKEY='amlak_commission_v100_history';
+const defaults={saleLow:'0.5',sale:'0.25',vat:'10'};
+const SALE_LIMIT=700000000;
+const RENT_VAT=10;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('ذخیره‌سازی مرورگر در دسترس نیست؛ لطفاً فضای دستگاه را بررسی کنید.');return false}}
+function toLatin(v){return String(v??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
+function num(v){return Number(toLatin(v).replace(/[٬,،\s]/g,''))||0}
+function dec(v){const s=toLatin(v).replace(/[٬،\s]/g,'').replace(/[٫,\/]/g,'.');if(s==='')return NaN;const n=Number(s);return isFinite(n)?n:NaN}
+function fmt(n){return Math.round(n).toLocaleString('fa-IR')}
+function pct(n){return Number(n).toLocaleString('fa-IR',{maximumFractionDigits:3})}
+function money(n){return fmt(n)+' تومان'}
+function fieldNum(id){return num($(id).value)}
+function cleanSettings(s){
+ s=(s&&typeof s==='object')?s:{};const o={};
+ for(const k of ['saleLow','sale','vat']){const n=dec(s[k]);o[k]=(isFinite(n)&&n>=0&&n<=100)?String(n):defaults[k]}
+ return o;
+}
+function cleanHistory(h){
+ return (Array.isArray(h)?h:[]).filter(x=>x&&typeof x==='object').map((x,i)=>({
+  id:Number.isFinite(Number(x.id))?Number(x.id):Date.now()+i,
+  type:String(x.type??''),base:String(x.base??''),extra:String(x.extra??''),date:String(x.date??''),
+  perSide:Number(x.perSide)||0,vatRate:Number(x.vatRate)||0,vat:Number(x.vat)||0,total:Number(x.total)||0,all:Number(x.all)||0
+ }));
+}
+let settings=cleanSettings(load(KEY,defaults)), history=cleanHistory(load(HKEY,[]));
+let latest=null;
+function dropResult(p){const el=$(p+'Result');if(el)el.innerHTML='';if(latest&&latest.target===p+'Result')latest=null}
+function syncSettings(){
+ $('cfgSaleLow').value=settings.saleLow;$('cfgSale').value=settings.sale;$('cfgVat').value=settings.vat;
+ $('saleRate').value=pct(settings.saleLow)+'٪ تا ۷۰۰ میلیون، '+pct(settings.sale)+'٪ مازاد';$('saleVat').value=pct(settings.vat);
+}
+function saveSettings(){
+ const sl=dec($('cfgSaleLow').value),s=dec($('cfgSale').value),v=dec($('cfgVat').value);
+ if(!isFinite(sl)||sl<0||sl>100||!isFinite(s)||s<0||s>100){alert('درصد کمیسیون باید عددی بین ۰ تا ۱۰۰ باشد.');return}
+ if(!isFinite(v)||v<0||v>100){alert('درصد مالیات باید عددی بین ۰ تا ۱۰۰ باشد.');return}
+ settings={saleLow:String(sl),sale:String(s),vat:String(v)};
+ if(save(KEY,settings)){syncSettings();dropResult('sale');alert('تنظیمات ذخیره شد.')}
+}
+function resetSettings(){settings={...defaults};save(KEY,settings);syncSettings();dropResult('sale');alert('فیلدهای تعرفه بازنشانی شدند.')}
+function showResult(target,title,base,perSideRaw,vatRate,extra){
+ const perSide=Math.round(perSideRaw),vat=Math.round(perSide*vatRate/100),total=perSide+vat,all=total*2;
+ ['saleResult','rentResult','renewResult'].forEach(id=>{if(id!==target)$(id).innerHTML=''});
+ latest={type:title,base,perSide,vatRate,vat,total,all,extra:extra||'',date:new Date().toLocaleString('fa-IR'),target,saved:false};
+ $(target).innerHTML=`<div class="result"><h3>نتیجه محاسبه</h3><div class="result-row"><span>کمیسیون هر طرف</span><b>${money(perSide)}</b></div><div class="result-row"><span>مالیات هر طرف</span><b>${money(vat)}</b></div><div class="result-row"><span>مبلغ قابل پرداخت هر طرف</span><b>${money(total)}</b></div><strong>${money(all)}</strong><div class="muted">جمع نهایی کمیسیون دو طرف، با مالیات</div><div class="actions no-print"><button class="btn" onclick="saveLatest()">ذخیره در سوابق</button><button class="btn secondary" onclick="printReceipt()">چاپ رسید / PDF</button><button class="btn secondary" onclick="downloadReceipt()">ذخیره رسید (فایل)</button></div></div>`;
+}
+function saleCommission(amount){
+ const low=Number(settings.saleLow),high=Number(settings.sale);
+ const part1=Math.min(amount,SALE_LIMIT)*low/100,part2=Math.max(amount-SALE_LIMIT,0)*high/100;
+ return {part1,part2,side:part1+part2};
+}
+function calculateSale(){
+ const amount=fieldNum('saleAmount'),vat=Number(settings.vat);
+ if(!amount){alert('مبلغ معامله را وارد کنید.');return}
+ const c=saleCommission(amount);
+ let extra='پله اول: '+pct(settings.saleLow)+'٪ از '+money(Math.min(amount,SALE_LIMIT))+' = '+money(c.part1);
+ if(amount>SALE_LIMIT)extra+=' | مازاد: '+pct(settings.sale)+'٪ از '+money(amount-SALE_LIMIT)+' = '+money(c.part2);
+ showResult('saleResult','خرید و فروش - '+$('saleType').value,money(amount),c.side,vat,extra);
+}
+function rentCalc(dep,rent){
+ const depositCommission=dep*1/100;
+ const rentCommission=rent/4;
+ return {depositCommission,rentCommission,side:depositCommission+rentCommission,vat:RENT_VAT};
+}
+function calculateRent(){
+ const dep=fieldNum('deposit'),rent=fieldNum('monthlyRent');if(!dep&&!rent){alert('مبلغ ودیعه یا اجاره را وارد کنید.');return}
+ const r=rentCalc(dep,rent);
+ showResult('rentResult','رهن و اجاره',`۱٪ ودیعه (${money(r.depositCommission)}) + یک‌چهارم اجاره (${money(r.rentCommission)})`,r.side,RENT_VAT,'فرمول: ۱٪ ودیعه + ۲۵٪ اجاره ماهانه');
+}
+function calculateRenew(){
+ const dep=fieldNum('renewDeposit'),rent=fieldNum('renewRent'),rate=fieldNum('renewRate');
+ if(!dep&&!rent){alert('مبلغ قرارداد را وارد کنید.');return}
+ const base=dep/100+rent/4,side=base*rate/100;
+ showResult('renewResult','تمدید قرارداد',`مبنای کمیسیون: ۱٪ ودیعه + یک‌چهارم اجاره؛ ضریب تمدید ${fmt(rate)}٪`,side,RENT_VAT,'');
+}
+function saveLatest(){
+ if(!latest)return;
+ if(latest.saved){alert('این محاسبه قبلاً در سوابق ذخیره شده است.');return}
+ const {saved,target,...rec}=latest;
+ history.unshift({...rec,id:Date.now()});
+ if(save(HKEY,history)){latest.saved=true;renderHistory();alert('محاسبه در سوابق ذخیره شد.')}else{history.shift()}
+}
+function receiptBody(rec){
+ return `<h2>رسید محاسبه کمیسیون املاک</h2><p>تاریخ: ${esc(rec.date)}</p><p>نوع محاسبه: ${esc(rec.type)}</p><p>مبنای محاسبه: ${esc(rec.base)}</p><hr><p>کمیسیون هر طرف: ${money(rec.perSide)}</p><p>مالیات هر طرف (${pct(rec.vatRate)}٪): ${money(rec.vat)}</p><h3>مبلغ قابل پرداخت هر طرف: ${money(rec.total)}</h3><h2>جمع نهایی دو طرف: ${money(rec.all)}</h2><p>نام و مشخصات طرفین: ....................................................................</p><p>مشاور املاک: ................................................................................</p><p>مهر و امضا: ..............................................</p><p class="muted">طراح و برنامه‌نویس: صمد اکبرپور اسفهلانی | samad349@gmail.com</p>`;
+}
+function printReceipt(rec){
+ rec=rec||latest;
+ if(!rec){alert('ابتدا محاسبه را انجام دهید.');return}
+ if(typeof window.print!=='function'){downloadReceipt(rec);return}
+ $('receipt').innerHTML=receiptBody(rec);
+ setTimeout(()=>{try{window.print()}catch(e){alert('چاپ در این مرورگر پشتیبانی نمی‌شود؛ رسید به‌صورت فایل ذخیره می‌شود.');downloadReceipt(rec)}},150);
+}
+function downloadReceipt(rec){
+ rec=rec||latest;
+ if(!rec){alert('ابتدا محاسبه را انجام دهید.');return}
+ const doc='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>رسید کمیسیون</title><style>body{font-family:Tahoma,Arial,sans-serif;line-height:1.9;padding:24px;max-width:700px;margin:auto}.muted{color:#64748b;font-size:12px}@page{margin:14mm}</style></head><body>'+receiptBody(rec)+'</body></html>';
+ const url=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download='receipt-'+Date.now()+'.html';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function clearCalc(prefix){document.querySelectorAll('#page-'+prefix+' input:not([readonly])').forEach(x=>x.value='');dropResult(prefix)}
+function renderHistory(){
+ $('countStat').textContent=fmt(history.length);$('sumStat').textContent=money(history.reduce((a,x)=>a+(x.all||0),0));$('lastStat').textContent=history[0]?.date||'—';
+ $('historyRows').innerHTML=history.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.base)}</td><td>${money(x.all)}</td><td><button class="btn small secondary" onclick="viewRecord(${Number(x.id)})">رسید</button> <button class="btn small secondary" onclick="downloadRecord(${Number(x.id)})">فایل</button> <button class="btn small danger" onclick="deleteRecord(${Number(x.id)})">حذف</button></td></tr>`).join('')||'<tr><td colspan="5">هنوز محاسبه‌ای ذخیره نشده است.</td></tr>';
+}
+function downloadRecord(id){const r=history.find(x=>x.id===id);if(r)downloadReceipt(r)}
+function viewRecord(id){const r=history.find(x=>x.id===id);if(r)printReceipt(r)}
+function deleteRecord(id){if(confirm('این سابقه حذف شود؟')){history=history.filter(x=>x.id!==id);save(HKEY,history);renderHistory()}}
+function clearHistory(){if(confirm('تمام سوابق این دستگاه حذف شوند؟')){history=[];save(HKEY,history);renderHistory()}}
+function exportBackup(){
+ const blob=new Blob([JSON.stringify({version:APP_VERSION,settings,history},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='commission-estate-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function importBackup(e){
+ const f=e.target.files[0];e.target.value='';
+ if(!f)return;
+ if(f.size>5*1024*1024){alert('حجم فایل پشتیبان بیش از حد مجاز است.');return}
+ const r=new FileReader();
+ r.onload=()=>{try{
+  const d=JSON.parse(r.result);
+  if(!d||!Array.isArray(d.history)||!d.settings||typeof d.settings!=='object')throw Error();
+  if(!confirm('با بازیابی پشتیبان، تنظیمات و سوابق فعلی جایگزین می‌شوند. ادامه می‌دهید؟'))return;
+  settings=cleanSettings(d.settings);history=cleanHistory(d.history);
+  save(KEY,settings);save(HKEY,history);syncSettings();renderHistory();alert('پشتیبان بازیابی شد.')
+ }catch(err){alert('فایل پشتیبان معتبر نیست.')}};
+ r.onerror=()=>alert('خواندن فایل ممکن نشد.');
+ r.readAsText(f);
+}
+function openTab(b){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!=='page-'+b.dataset.page))}
+document.querySelectorAll('.tab').forEach(b=>{
+ b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;openTab(b)});
+ b.addEventListener('click',e=>{if(e.detail===0)openTab(b)});
+});
+['sale','rent','renew'].forEach(p=>{const sec=$('page-'+p);if(sec)sec.addEventListener('input',()=>dropResult(p))});
+function formatThousandsInput(el){
+ const raw=el.value, pos=el.selectionStart ?? raw.length;
+ const before=toLatin(raw.slice(0,pos));
+ const digits=toLatin(raw).replace(/[^0-9]/g,'');
+ const digitsBefore=(before.match(/[0-9]/g)||[]).length;
+ const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+ if(formatted!==raw){el.value=formatted;let target=0,count=0;while(target<formatted.length&&count<digitsBefore){if(/[0-9]/.test(formatted[target]))count++;target++}try{el.setSelectionRange(target,target)}catch(e){}}
+}
+document.querySelectorAll('input[data-money]').forEach(el=>{el.addEventListener('input',()=>formatThousandsInput(el));el.addEventListener('blur',()=>formatThousandsInput(el));});
+syncSettings();renderHistory();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+</script>
+</body></html>
